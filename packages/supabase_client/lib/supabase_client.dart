@@ -52,5 +52,5 @@ export 'repositories/therapist_specialty_repository.dart';
 export 'repositories/workout_exercise_repository.dart';
 export 'repositories/workout_repository.dart';
 
-// Supabase Client
-export 'supabase_client.dart';
+// Services
+export 'services/storage_service.dart';
