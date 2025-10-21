@@ -53,6 +53,10 @@ dependencies:
   # Design System Package
   design_system:
     path: ../../packages/design_system
+  
+  # Supabase Client Package
+  supabase_client:
+    path: ../../packages/supabase_client
 
 dev_dependencies:
   flutter_test:

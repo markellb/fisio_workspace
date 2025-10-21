@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/models/patient_model.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
 import 'package:fisioapp/features/dashboard/screens/dashboard_screen.dart';
 import 'package:fisioapp/features/mis_citas/presentation/screens/appointments_screen.dart';
@@ -12,7 +12,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fisioapp/features/wger/presentation/screens/exercises_screen.dart';
 import 'package:fisioapp/features/wger/presentation/screens/workouts_screen.dart';
-import 'package:fisioapp/core/supabase/providers/patient_provider.dart';
 
 // Get a reference your Supabase client
 final supabaseInstance = Supabase.instance.client;

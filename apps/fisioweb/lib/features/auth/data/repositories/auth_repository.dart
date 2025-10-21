@@ -1,5 +1,4 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../../../core/config/supabase_config.dart';
 
 abstract class IAuthRepository {
   Future<User?> signInWithEmail({
@@ -51,7 +50,7 @@ class AuthRepository implements IAuthRepository {
     try {
       await _supabaseClient.auth.signInWithOAuth(
         OAuthProvider.google,
-        redirectTo: SupabaseConfig.redirectUrl,
+        redirectTo: 'io.supabase.fisioapp://login-callback/',
       );
       return _supabaseClient.auth.currentUser;
     } catch (e) {
@@ -64,7 +63,7 @@ class AuthRepository implements IAuthRepository {
     try {
       await _supabaseClient.auth.signInWithOAuth(
         OAuthProvider.apple,
-        redirectTo: SupabaseConfig.redirectUrl,
+        redirectTo: 'io.supabase.fisioapp://login-callback/',
       );
       return _supabaseClient.auth.currentUser;
     } catch (e) {
@@ -90,7 +89,7 @@ class AuthRepository implements IAuthRepository {
       final response = await _supabaseClient.auth.signUp(
         email: email,
         password: password,
-        emailRedirectTo: SupabaseConfig.redirectUrl,
+        emailRedirectTo: 'io.supabase.fisioapp://login-callback/',
         data: {
           'email_confirmed': false,
         },

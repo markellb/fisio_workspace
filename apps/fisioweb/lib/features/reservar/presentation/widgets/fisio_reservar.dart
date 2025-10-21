@@ -2,7 +2,7 @@
 
 import 'package:fisioapp/core/dialog_selection_page/widgets/multi_page_selector_screen.dart';
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/models/therapist_model.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:fisioapp/data/providers/appointments_provider.dart';
 import 'package:fisioapp/data/startup_data.dart';
 import 'package:fisioapp/features/reservar/presentation/widgets/cuestionario_reserva.dart';

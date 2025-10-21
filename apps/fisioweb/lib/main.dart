@@ -2,12 +2,17 @@ import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'core/config/supabase_config.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_client/supabase_client.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  await SupabaseConfig.initialize();
+  await Supabase.initialize(
+    url: 'https://knxaexfwjhxxllfygsgs.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtueGFleGZ3amh4eGxsZnlnc2dzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg3OTUwMjgsImV4cCI6MjA2NDM3MTAyOH0.IF9OxGw_oL_hJ8ED2G4P6vyLcbGCe5GOYD1Tvjnc-4U',
+    debug: true,
+  );
   
   runApp(
     const ProviderScope(

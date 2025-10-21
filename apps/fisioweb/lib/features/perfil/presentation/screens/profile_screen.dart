@@ -1,6 +1,5 @@
-import 'package:fisioapp/core/supabase/models/patient_model.dart';
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/providers/patient_provider.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

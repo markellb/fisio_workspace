@@ -1,10 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/models/appointment_model.dart';
-import 'package:fisioapp/core/supabase/models/patient_model.dart';
-import 'package:fisioapp/core/supabase/models/therapist_model.dart';
-import 'package:fisioapp/core/supabase/providers/appointment_provider.dart';
-import 'package:fisioapp/core/supabase/providers/patient_provider.dart';
-import 'package:fisioapp/core/supabase/providers/therapist_provider.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:fisioapp/data/providers/appointments_provider.dart';
 import 'package:fisioapp/data/startup_data.dart';
 import 'package:fisioapp/models/appointment.dart';

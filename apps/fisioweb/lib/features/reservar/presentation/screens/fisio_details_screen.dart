@@ -1,5 +1,5 @@
 
-import 'package:fisioapp/core/supabase/models/therapist_model.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:fisioapp/features/reservar/presentation/widgets/fisio_details.dart';
 import 'package:fisioapp/features/reservar/presentation/widgets/fisio_reservar.dart';
 import 'package:flutter/material.dart';

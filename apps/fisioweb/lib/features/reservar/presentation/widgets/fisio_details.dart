@@ -1,14 +1,7 @@
 
 
-import 'package:fisioapp/core/supabase/models/review_model.dart';
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/models/specialty_model.dart';
-import 'package:fisioapp/core/supabase/models/therapist_model.dart';
-import 'package:fisioapp/core/supabase/models/therapist_specialty_model.dart';
-import 'package:fisioapp/core/supabase/providers/review_provider.dart';
-import 'package:fisioapp/core/supabase/providers/specialty_provider.dart';
-import 'package:fisioapp/core/supabase/providers/therapist_provider.dart';
-import 'package:fisioapp/core/supabase/providers/therapist_specialty_provider.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

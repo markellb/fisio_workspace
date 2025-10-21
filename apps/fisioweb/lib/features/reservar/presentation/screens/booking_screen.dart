@@ -1,7 +1,6 @@
 
-import 'package:fisioapp/core/supabase/models/therapist_model.dart';
 import 'package:design_system/design_system.dart';
-import 'package:fisioapp/core/supabase/providers/therapist_provider.dart';
+import 'package:supabase_client/supabase_client.dart';
 import 'package:fisioapp/data/startup_data.dart';
 import 'package:fisioapp/features/reservar/presentation/widgets/filter_dialog.dart';
 import 'package:fisioapp/models/therapist.dart';
