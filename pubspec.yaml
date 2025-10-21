@@ -1,0 +1,13 @@
+# /pubspec.yaml
+name: fisio_platform_workspace
+publish_to: none # Este directorio raíz no es un paquete publicable
+
+environment:
+  sdk: '>=3.6.0 <4.0.0' # Requisito mínimo para usar Pub Workspaces
+
+# Define todos los paquetes que son parte de este monorepo.
+# Pub buscará archivos pubspec.yaml en los directorios que coincidan
+# con estos patrones glob.
+workspace:
+  - apps/*
+  - packages/*

@@ -4,8 +4,7 @@ import 'package:fisioapp/features/reservar/presentation/widgets/fisio_details.da
 import 'package:fisioapp/features/reservar/presentation/widgets/fisio_reservar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/design_system/typography/app_typography.dart';
-import '../../../../core/design_system/widgets/basics/app_text.dart';
+import 'package:design_system/design_system.dart';
 
 class FisioDetailsScreen extends ConsumerStatefulWidget {
   final TherapistModel fisio;

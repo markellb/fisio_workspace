@@ -1,9 +1,7 @@
 import 'package:fisioapp/models/question_page.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_card.dart';
+
 import 'multi_page_selector_screen.dart';
 
 class SelectionSummary extends StatelessWidget {

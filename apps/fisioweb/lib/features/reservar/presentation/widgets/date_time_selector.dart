@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
-import '../../../../core/design_system/spacing/app_spacing.dart';
-import '../../../../core/design_system/typography/app_typography.dart';
-import '../../../../core/design_system/widgets/basics/app_text.dart';
+import 'package:design_system/design_system.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../models/appointment.dart';
 

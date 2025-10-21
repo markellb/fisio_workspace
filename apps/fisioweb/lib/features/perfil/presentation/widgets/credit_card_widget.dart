@@ -1,8 +1,7 @@
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
+
+
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_radio.dart';
+import 'package:design_system/design_system.dart';
 
 class CreditCardDisplay extends StatelessWidget {
   final bool isSelected;

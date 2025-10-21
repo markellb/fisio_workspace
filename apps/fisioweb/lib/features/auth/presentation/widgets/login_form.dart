@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_input.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
+import 'package:design_system/design_system.dart';
 
 class LoginForm extends StatefulWidget {
   final TextEditingController emailController;

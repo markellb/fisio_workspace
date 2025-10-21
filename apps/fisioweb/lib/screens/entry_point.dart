@@ -1,5 +1,4 @@
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/core/supabase/models/patient_model.dart';
 import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
 import 'package:fisioapp/features/dashboard/screens/dashboard_screen.dart';
@@ -9,7 +8,6 @@ import 'package:fisioapp/features/perfil/presentation/screens/profile_screen.dar
 import 'package:fisioapp/features/perfil/presentation/screens/seleccionar_metodo_pago.dart';
 import 'package:fisioapp/features/reservar/presentation/screens/booking_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon_button.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fisioapp/features/wger/presentation/screens/exercises_screen.dart';

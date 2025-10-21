@@ -1,6 +1,7 @@
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
+
+
 import 'package:fisioapp/core/dialog_selection_page/widgets/multi_page_selector_screen.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/core/supabase/models/therapist_model.dart';
 import 'package:fisioapp/data/providers/appointments_provider.dart';
 import 'package:fisioapp/data/startup_data.dart';
@@ -14,13 +15,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../../../models/therapist.dart';
-import '../../../../core/design_system/spacing/app_spacing.dart';
-import '../../../../core/design_system/typography/app_typography.dart';
-import '../../../../core/design_system/widgets/basics/app_avatar.dart';
-import '../../../../core/design_system/widgets/basics/app_card.dart';
-import '../../../../core/design_system/widgets/basics/app_chip.dart';
-import '../../../../core/design_system/widgets/basics/app_text.dart';
-import '../../../../core/design_system/widgets/basics/app_divider.dart';
 import 'date_time_selector.dart';
 
 class FisioReservar extends ConsumerStatefulWidget {

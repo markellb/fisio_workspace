@@ -1,9 +1,6 @@
 import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/theme/material_theme.dart';
-import 'package:fisioapp/core/design_system/theme/theme_utils.dart';
-import 'package:fisioapp/screens/entry_point.dart';
-import 'package:fisioapp/core/supabase/services/supabase_service.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/config/supabase_config.dart';
 

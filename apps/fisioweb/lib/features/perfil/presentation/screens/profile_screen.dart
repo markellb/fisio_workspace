@@ -1,12 +1,8 @@
 import 'package:fisioapp/core/supabase/models/patient_model.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/core/supabase/providers/patient_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_avatar.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});

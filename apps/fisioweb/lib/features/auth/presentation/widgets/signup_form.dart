@@ -1,10 +1,5 @@
-import 'package:fisioapp/core/design_system/widgets/basics/app_divider.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_input.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
 
 class SignupForm extends StatefulWidget {
   final TextEditingController nameController;

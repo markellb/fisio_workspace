@@ -1,14 +1,9 @@
 import 'dart:math';
 
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/screens/entry_point.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_divider.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/login_form.dart';
 import '../widgets/signup_form.dart';

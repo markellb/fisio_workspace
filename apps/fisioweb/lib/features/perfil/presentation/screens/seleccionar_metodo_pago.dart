@@ -1,18 +1,13 @@
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_divider.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_list.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_radio.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
+
+
 import 'package:fisioapp/features/perfil/presentation/widgets/credit_card_widget.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_credit_card/flutter_credit_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fisioapp/data/providers/payment_methods_provider.dart';
 import 'package:fisioapp/models/payment_method_data.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_card.dart';
 
 void main() => runApp(const SeleccionarMetodoPagoScreen());
 

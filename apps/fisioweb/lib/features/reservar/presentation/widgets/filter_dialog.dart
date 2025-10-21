@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/design_system/spacing/app_spacing.dart';
-import '../../../../core/design_system/typography/app_typography.dart';
-import '../../../../core/design_system/widgets/basics/app_button.dart';
-import '../../../../core/design_system/widgets/basics/app_text.dart';
-import '../../../../core/design_system/widgets/basics/app_chip.dart';
+import 'package:design_system/design_system.dart';
 import '../../../../data/startup_data.dart';
 
 class FilterDialog extends ConsumerStatefulWidget {

@@ -1,12 +1,4 @@
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_avatar.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_button.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_card.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_chip.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_divider.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/core/supabase/models/appointment_model.dart';
 import 'package:fisioapp/core/supabase/models/patient_model.dart';
 import 'package:fisioapp/core/supabase/models/therapist_model.dart';

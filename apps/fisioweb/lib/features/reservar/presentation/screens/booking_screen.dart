@@ -1,19 +1,13 @@
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon_button.dart';
+
 import 'package:fisioapp/core/supabase/models/therapist_model.dart';
+import 'package:design_system/design_system.dart';
 import 'package:fisioapp/core/supabase/providers/therapist_provider.dart';
 import 'package:fisioapp/data/startup_data.dart';
 import 'package:fisioapp/features/reservar/presentation/widgets/filter_dialog.dart';
 import 'package:fisioapp/models/therapist.dart';
 import 'package:fisioapp/features/reservar/presentation/screens/fisio_details_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:fisioapp/core/design_system/spacing/app_spacing.dart';
-import 'package:fisioapp/core/design_system/typography/app_typography.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_text.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_input.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_card.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_icon.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_chip.dart';
-import 'package:fisioapp/core/design_system/widgets/basics/app_avatar.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BookingScreen extends ConsumerStatefulWidget {
@@ -125,7 +119,6 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     } else {
       print("🏥 EntryPoint - No therapists found");
     }
-
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
