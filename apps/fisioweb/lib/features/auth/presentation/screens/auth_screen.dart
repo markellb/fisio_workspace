@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:design_system/design_system.dart';
 import 'package:fisioapp/screens/entry_point.dart';
 import 'package:flutter/material.dart';
@@ -66,9 +64,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             );
       } else {
         await ref.read(authControllerProvider.notifier).signUp(
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-            );
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        );
       }
 
       if (mounted) {
@@ -229,83 +227,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           color: Theme.of(context).colorScheme.onBackground.withOpacity(0.6),
         ),
       ],
-    );
-  }
-
-  Widget _buildTabSelector() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onSecondary,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      padding: const EdgeInsets.all(4),
-      child: Row(
-        children: [
-          //Expanded(
-          //  child: _buildTab(
-          //    'Iniciar sesión',
-          //    _isLogin,
-          //    () => setState(() => _isLogin = true),
-          //  ),
-          //),
-          Expanded(
-            child: AppButton(
-              label: 'Iniciar sesión',
-              onPressed: () => setState(() => _isLogin = true),
-              variant: AppButtonVariant.primary,
-              backgroundColor: _isLogin ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.surface,
-              foregroundColor: _isLogin ? Theme.of(context).colorScheme.onPrimary : Theme.of(context).colorScheme.onSurface,
-              size: AppButtonSize.lg,
-              isFullWidth: true,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.lg),
-          Expanded(
-            child: AppButton(
-              label: 'Registrarse',
-              onPressed: () => setState(() => _isLogin = false),
-              variant: AppButtonVariant.primary,
-              backgroundColor: _isLogin ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.primary,
-              foregroundColor: _isLogin ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onPrimary,
-              size: AppButtonSize.lg,
-              isFullWidth: true,
-            ),
-          ),
-          //Expanded(
-          //  child: _buildTab(
-          //    'Registrarse',
-          //    !_isLogin,
-          //    () => setState(() => _isLogin = false),
-          //  ),
-          //),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTab(String text, bool isActive, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: isActive
-              ? Theme.of(context).colorScheme.surface
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Center(
-          child: AppText(
-            text,
-            style: AppTextStyle.bodyLarge,
-            color: isActive
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(
-                    context,
-                  ).colorScheme.onBackground.withOpacity(0.6),
-          ),
-        ),
-      ),
     );
   }
 

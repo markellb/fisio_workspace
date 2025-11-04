@@ -155,6 +155,9 @@ class _SignupFormState extends State<SignupForm> {
                   if (value!.length < 6) {
                     return 'La contraseña debe tener al menos 6 caracteres';
                   }
+                  if (value != widget.passwordController.text) {
+                    return 'Las contraseñas no coinciden';
+                  }
                   return null;
                 },
               ),
