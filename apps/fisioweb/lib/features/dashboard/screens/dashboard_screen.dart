@@ -172,25 +172,26 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.lg),
-
+              const AppText('Citas de hoy',
+                  style: AppTextStyle.titleLarge,
+                  fontWeight: AppFontWeight.bold),
+              const SizedBox(height: AppSpacing.lg),
               // Tabla de citas de hoy
               AppCard(
                 backgroundColor: colorScheme.surfaceContainerLowest,
                 borderRadius: AppSpacing.borderRadiusMd,
+                padding: const EdgeInsets.all(AppSpacing.md),
+                borderColor: colorScheme.outlineVariant,
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AppText('Citas de hoy',
-                          style: AppTextStyle.titleMedium,
-                          fontWeight: AppFontWeight.bold),
-                      const SizedBox(height: AppSpacing.md),
-                                             SizedBox(
-                         height: 300, // Altura fija para la tabla
-                         child: SingleChildScrollView(
-                           scrollDirection: Axis.horizontal,
-                           child: DataTable(
+                      SizedBox(
+                        //height: 300, // Altura fija para la tabla
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: DataTable(
                             border: TableBorder.all(
                                 color: colorScheme.outlineVariant),
                             headingRowColor:
@@ -277,30 +278,31 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                         style: AppTextStyle.bodySmall)),
                                     DataCell(AppText('Tratamiento 4',
                                         style: AppTextStyle.bodySmall)),
-                                                                     ]),
-                             ],
-                           ),
-                         ),
-                       ),
+                                  ]),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-
+              const AppText('Vista semanal',
+                  style: AppTextStyle.titleLarge,
+                  fontWeight: AppFontWeight.bold),
+              const SizedBox(height: AppSpacing.lg),
               // Calendario semanal
               AppCard(
                 backgroundColor: colorScheme.surfaceContainerLowest,
                 borderRadius: AppSpacing.borderRadiusMd,
+                padding: const EdgeInsets.all(AppSpacing.md),
+                borderColor: colorScheme.outlineVariant,
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AppText('Vista semanal',
-                          style: AppTextStyle.titleMedium,
-                          fontWeight: AppFontWeight.bold),
-                      const SizedBox(height: AppSpacing.md),
                       SizedBox(
                         height: 500, // Altura fija para el calendario
                         child: sf.SfCalendar(

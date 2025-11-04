@@ -6,12 +6,10 @@ import 'package:fisioapp/features/mis_citas/presentation/screens/appointments_sc
 import 'package:fisioapp/features/perfil/presentation/screens/add_credit_card_screen.dart';
 import 'package:fisioapp/features/perfil/presentation/screens/profile_screen.dart';
 import 'package:fisioapp/features/perfil/presentation/screens/seleccionar_metodo_pago.dart';
-import 'package:fisioapp/features/reservar/presentation/screens/booking_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fisioapp/features/wger/presentation/screens/exercises_screen.dart';
-import 'package:fisioapp/features/wger/presentation/screens/workouts_screen.dart';
+
 
 // Get a reference your Supabase client
 final supabaseInstance = Supabase.instance.client;
@@ -59,9 +57,9 @@ class _EntryPointScreenState extends ConsumerState<EntryPointScreen>
     else if (widget.activeScreen == 1) {
       _mainContent = AppointmentsScreen();
     } else if (widget.activeScreen == 2) {
-      _mainContent = const WorkoutsScreen();
+      _mainContent = const DashboardScreen();
     } else if (widget.activeScreen == 3) {
-      _mainContent = const ExercisesScreen();
+      _mainContent = const DashboardScreen();
     } else if (widget.activeScreen == 4) {
       _mainContent = ProfileScreen();
     }
