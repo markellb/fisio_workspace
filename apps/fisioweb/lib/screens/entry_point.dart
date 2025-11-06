@@ -1,11 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:supabase_client/supabase_client.dart';
-import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
+import 'package:fisioapp/features/auth/screens/auth_screen.dart';
 import 'package:fisioapp/features/dashboard/screens/dashboard_screen.dart';
-import 'package:fisioapp/features/mis_citas/presentation/screens/appointments_screen.dart';
-import 'package:fisioapp/features/perfil/presentation/screens/add_credit_card_screen.dart';
-import 'package:fisioapp/features/perfil/presentation/screens/profile_screen.dart';
-import 'package:fisioapp/features/perfil/presentation/screens/seleccionar_metodo_pago.dart';
+import 'package:fisioapp/features/mis_citas/screens/appointments_screen.dart';
+import 'package:fisioapp/features/perfil/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

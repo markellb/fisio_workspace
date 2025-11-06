@@ -1,8 +1,5 @@
 import 'package:design_system/design_system.dart';
 import 'package:supabase_client/supabase_client.dart';
-import 'package:fisioapp/data/providers/appointments_provider.dart';
-import 'package:fisioapp/data/startup_data.dart';
-import 'package:fisioapp/models/appointment.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,28 +13,20 @@ class AppointmentsScreen extends ConsumerStatefulWidget {
 class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
   bool showUpcoming = true;
 
-  List<Appointment> get filteredAppointments {
-    List<Appointment> appointments = ref.watch(appointmentsProvider);
-    //print('appointments length: ${appointments.length}');
-    appointments = appointments.where((a) => a.pacient.id == myID).toList();
-    //print('appointments length: ${appointments.length}');
-    final now = DateTime.now();
-    return appointments.where((a) {
-      return showUpcoming ? a.dateTime.isAfter(now) : a.dateTime.isBefore(now);
-    }).toList();
-  }
 
-  Color _statusColor(AppointmentStatus status) {
-    switch (status) {
-      case AppointmentStatus.confirmada:
+  Color _statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'confirmada':
         return Colors.green;
-      case AppointmentStatus.pendiente:
+      case 'pendiente':
         return Colors.orange;
-      case AppointmentStatus.cancelada:
+      case 'cancelada':
         return Colors.red;
-      case AppointmentStatus.libre:
+      case 'libre':
         return Colors.blue;
-      case AppointmentStatus.realizada:
+      case 'realizada':
+        return Colors.grey;
+      default:
         return Colors.grey;
     }
   }
@@ -106,8 +95,11 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
               itemBuilder: (context, index) {
                 final appt = appointments[index];
 
-                TherapistModel? therapist = ref.read(therapistNotifierProvider.notifier).getTherapistById(appt.therapistId);
-
+                final therapist = ref.read(therapistNotifierProvider.notifier).getTherapistById(appt.therapistId);
+                
+                if (therapist == null) {
+                  return const SizedBox.shrink();
+                }
                 
                 return AppCard(
                   variant: AppCardVariant.elevated,
@@ -137,17 +129,16 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             AppAvatar(
-                            size: AppAvatarSize.md,
-                            imageUrl: ref.read(therapistNotifierProvider.notifier).getProfileImageUrl(therapist!),
-                            //assetImage: therapist.profileImage,
-                          ),
+                              size: AppAvatarSize.md,
+                              imageUrl: ref.read(therapistNotifierProvider.notifier).getProfileImageUrl(therapist),
+                            ),
                             const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   AppText(
-                                    '${therapist!.name} ${therapist.lastName}',
+                                    '${therapist.name} ${therapist.lastName}',
                                     style: AppTextStyle.bodyMedium,
                                     fontWeight: AppFontWeight.semiBold,
                                   ),
@@ -161,16 +152,14 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                               ),
                             ),
                             AppChip(
-                              backgroundColor: _statusColor(
-                                AppointmentStatus.values.byName(appt.status),
-                              ).withOpacity(0.1),
+                              backgroundColor: _statusColor(appt.status).withOpacity(0.1),
                               isFullyRounded: true,
                               showBorder: false,
                               child: AppText(
                                 appt.status,
                                 style: AppTextStyle.bodyMedium,
                                 fontWeight: AppFontWeight.bold,
-                                color: _statusColor(AppointmentStatus.values.byName(appt.status)),
+                                color: _statusColor(appt.status),
                               ),
                             ),
                           ],
@@ -203,7 +192,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                                 ),
                                 const SizedBox(width: AppSpacing.sm),
                                 AppText(
-                                  therapist.address!,
+                                  therapist.address ?? 'Dirección no disponible',
                                   style: AppTextStyle.bodyMedium,
                                   fontWeight: AppFontWeight.extraLight,
                                 ),

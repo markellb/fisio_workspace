@@ -1,4 +1,4 @@
-import 'package:fisioapp/features/auth/presentation/screens/auth_screen.dart';
+import 'package:fisioapp/features/auth/screens/auth_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
