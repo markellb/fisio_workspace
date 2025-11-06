@@ -61,7 +61,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final todayAppointments = ref.watch(todayAppointmentsProvider);
     final weekAppointments = ref.watch(weekAppointmentsProvider);
-    final allAppointmentsAsync = ref.watch(therapistAppointmentsProvider);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -173,8 +172,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
               // Tabla de citas de hoy
-              allAppointmentsAsync.when(
-                data: (appointments) {
+              Builder(
+                builder: (context) {
                   final patients = ref.watch(therapistPatientsProvider);
                   return _buildAppointmentsTable(
                     context,
@@ -182,12 +181,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     patients,
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stack) => AppText(
-                  'Error cargando citas: $error',
-                  style: AppTextStyle.bodyMedium,
-                  color: colorScheme.error,
-                ),
               ),
               const SizedBox(height: AppSpacing.lg),
               const AppText('Vista semanal',
@@ -195,8 +188,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
               // Calendario semanal
-              allAppointmentsAsync.when(
-                data: (appointments) {
+              Builder(
+                builder: (context) {
+                  final appointments = ref.watch(therapistAppointmentsProvider);
                   // Usar todos los appointments para mostrar la semana completa
                   return AppCard(
                     backgroundColor: colorScheme.surfaceContainerLowest,
@@ -240,12 +234,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, stack) => AppText(
-                  'Error cargando calendario: $error',
-                  style: AppTextStyle.bodyMedium,
-                  color: colorScheme.error,
-                ),
               ),
               const SizedBox(height: AppSpacing.xl),
             ],
