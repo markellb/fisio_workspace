@@ -1,11 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:supabase_client/supabase_client.dart';
-import 'package:fisioapp/data/providers/appointments_provider.dart';
-import 'package:fisioapp/data/startup_data.dart';
-import 'package:fisioapp/models/appointment.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart' as sf;
+import '../providers/dashboard_providers.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -29,43 +27,41 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     super.dispose();
   }
 
-  sf.CalendarDataSource _getCalendarDataSource() {
-    final List<sf.Appointment> appointments = <sf.Appointment>[];
-    final DateTime today = DateTime.now();
-    final DateTime startTime =
-        DateTime(today.year, today.month, today.day, 9, 0, 0);
-    final DateTime endTime = startTime.add(const Duration(hours: 1));
+  sf.CalendarDataSource _getCalendarDataSource(List<AppointmentModel> appointments) {
+    final List<sf.Appointment> sfAppointments = appointments.map((appointment) {
+      final endTime = appointment.dateTime.add(const Duration(hours: 1));
+      return sf.Appointment(
+        startTime: appointment.dateTime,
+        endTime: endTime,
+        subject: appointment.specialty,
+        color: _getStatusColor(appointment.status),
+      );
+    }).toList();
 
-    // Añadir algunas citas de ejemplo
-    appointments.add(sf.Appointment(
-      startTime: startTime,
-      endTime: endTime,
-      subject: 'Cita con Juan Pérez',
-      color: Colors.blue,
-    ));
+    return _AppointmentDataSource(sfAppointments);
+  }
 
-    appointments.add(sf.Appointment(
-      startTime: startTime.add(const Duration(days: 1, hours: 2)),
-      endTime: startTime.add(const Duration(days: 1, hours: 3)),
-      subject: 'Cita con María García',
-      color: Colors.green,
-    ));
-
-    appointments.add(sf.Appointment(
-      startTime: startTime.add(const Duration(days: 2, hours: 1)),
-      endTime: startTime.add(const Duration(days: 2, hours: 2)),
-      subject: 'Cita con Carlos López',
-      color: Colors.orange,
-    ));
-
-    return _AppointmentDataSource(appointments);
+  Color _getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'confirmada':
+        return Colors.green;
+      case 'pendiente':
+        return Colors.orange;
+      case 'cancelada':
+        return Colors.red;
+      case 'realizada':
+        return Colors.blue;
+      default:
+        return Colors.grey;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
+    final todayAppointments = ref.watch(todayAppointmentsProvider);
+    final weekAppointments = ref.watch(weekAppointmentsProvider);
+    final allAppointmentsAsync = ref.watch(therapistAppointmentsProvider);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -90,7 +86,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('4',
+                          AppText('${todayAppointments.length}',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
@@ -112,7 +108,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('20',
+                          AppText('${weekAppointments.length}',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
@@ -134,7 +130,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('560 €',
+                          AppText('0 €',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
@@ -156,7 +152,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('1560 €',
+                          AppText('0 €',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
@@ -177,114 +173,20 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
               // Tabla de citas de hoy
-              AppCard(
-                backgroundColor: colorScheme.surfaceContainerLowest,
-                borderRadius: AppSpacing.borderRadiusMd,
-                padding: const EdgeInsets.all(AppSpacing.md),
-                borderColor: colorScheme.outlineVariant,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        //height: 300, // Altura fija para la tabla
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: DataTable(
-                            border: TableBorder.all(
-                                color: colorScheme.outlineVariant),
-                            headingRowColor:
-                                MaterialStateProperty.all(colorScheme.primary),
-                            columns: [
-                              DataColumn(
-                                  label: AppText('Hora',
-                                      style: AppTextStyle.bodyMedium,
-                                      color: colorScheme.onPrimary)),
-                              DataColumn(
-                                  label: AppText('Profesional',
-                                      style: AppTextStyle.bodyMedium,
-                                      color: colorScheme.onPrimary)),
-                              DataColumn(
-                                  label: AppText('Sala',
-                                      style: AppTextStyle.bodyMedium,
-                                      color: colorScheme.onPrimary)),
-                              DataColumn(
-                                  label: AppText('Paciente',
-                                      style: AppTextStyle.bodyMedium,
-                                      color: colorScheme.onPrimary)),
-                              DataColumn(
-                                  label: AppText('Tratamiento',
-                                      style: AppTextStyle.bodyMedium,
-                                      color: colorScheme.onPrimary)),
-                            ],
-                            rows: [
-                              DataRow(
-                                  color: MaterialStateProperty.all(
-                                      colorScheme.surfaceContainerLowest),
-                                  cells: [
-                                    DataCell(AppText('10:00',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Juan Perez',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Sala 1',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Paciente 1',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Tratamiento 1',
-                                        style: AppTextStyle.bodySmall)),
-                                  ]),
-                              DataRow(
-                                  color: MaterialStateProperty.all(
-                                      colorScheme.surfaceContainerLow),
-                                  cells: [
-                                    DataCell(AppText('11:30',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('María García',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Sala 2',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Paciente 2',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Tratamiento 2',
-                                        style: AppTextStyle.bodySmall)),
-                                  ]),
-                              DataRow(
-                                  color: MaterialStateProperty.all(
-                                      colorScheme.surfaceContainerLowest),
-                                  cells: [
-                                    DataCell(AppText('14:00',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Carlos López',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Sala 1',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Paciente 3',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Tratamiento 3',
-                                        style: AppTextStyle.bodySmall)),
-                                  ]),
-                              DataRow(
-                                  color: MaterialStateProperty.all(
-                                      colorScheme.surfaceContainerLow),
-                                  cells: [
-                                    DataCell(AppText('16:30',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Ana Martínez',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Sala 3',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Paciente 4',
-                                        style: AppTextStyle.bodySmall)),
-                                    DataCell(AppText('Tratamiento 4',
-                                        style: AppTextStyle.bodySmall)),
-                                  ]),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              allAppointmentsAsync.when(
+                data: (appointments) {
+                  final patients = ref.watch(therapistPatientsProvider);
+                  return _buildAppointmentsTable(
+                    context,
+                    todayAppointments,
+                    patients,
+                  );
+                },
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, stack) => AppText(
+                  'Error cargando citas: $error',
+                  style: AppTextStyle.bodyMedium,
+                  color: colorScheme.error,
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -293,50 +195,167 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
               // Calendario semanal
-              AppCard(
-                backgroundColor: colorScheme.surfaceContainerLowest,
-                borderRadius: AppSpacing.borderRadiusMd,
-                padding: const EdgeInsets.all(AppSpacing.md),
-                borderColor: colorScheme.outlineVariant,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        height: 500, // Altura fija para el calendario
-                        child: sf.SfCalendar(
-                          controller: _calendarController,
-                          view: sf.CalendarView.week,
-                          dataSource: _getCalendarDataSource(),
-                          firstDayOfWeek: 1,
-                          cellBorderColor: colorScheme.outlineVariant,
-                          todayHighlightColor: colorScheme.primary,
-                          todayTextStyle: TextStyle(
-                            color: colorScheme.onPrimary,
-                            fontWeight: FontWeight.bold,
+              allAppointmentsAsync.when(
+                data: (appointments) {
+                  // Usar todos los appointments para mostrar la semana completa
+                  return AppCard(
+                    backgroundColor: colorScheme.surfaceContainerLowest,
+                    borderRadius: AppSpacing.borderRadiusMd,
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    borderColor: colorScheme.outlineVariant,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(
+                            height: 500,
+                            child: sf.SfCalendar(
+                              controller: _calendarController,
+                              view: sf.CalendarView.week,
+                              dataSource: _getCalendarDataSource(appointments),
+                              firstDayOfWeek: 1,
+                              cellBorderColor: colorScheme.outlineVariant,
+                              todayHighlightColor: colorScheme.primary,
+                              todayTextStyle: TextStyle(
+                                color: colorScheme.onPrimary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              showWeekNumber: true,
+                              allowDragAndDrop: false,
+                              allowViewNavigation: true,
+                              allowAppointmentResize: false,
+                              timeSlotViewSettings: sf.TimeSlotViewSettings(
+                                timeIntervalHeight: 60,
+                                timeFormat: 'HH:mm',
+                                dayFormat: 'EEE',
+                                timeInterval: const Duration(minutes: 30),
+                                startHour: 8,
+                                endHour: 20,
+                              ),
+                            ),
                           ),
-                          showWeekNumber: true,
-                          allowDragAndDrop: false,
-                          allowViewNavigation: false,
-                          allowAppointmentResize: false,
-                          timeSlotViewSettings: sf.TimeSlotViewSettings(
-                            timeIntervalHeight: 60,
-                            timeFormat: 'HH:mm',
-                            dayFormat: 'EEE',
-                            timeInterval: Duration(minutes: 30),
-                            startHour: 8,
-                            endHour: 20,
-                          ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  );
+                },
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, stack) => AppText(
+                  'Error cargando calendario: $error',
+                  style: AppTextStyle.bodyMedium,
+                  color: colorScheme.error,
                 ),
               ),
-              const SizedBox(height: AppSpacing.xl), // Espacio final
+              const SizedBox(height: AppSpacing.xl),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppointmentsTable(
+    BuildContext context,
+    List<AppointmentModel> appointments,
+    List<PatientModel> patients,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    if (appointments.isEmpty) {
+      return AppCard(
+        backgroundColor: colorScheme.surfaceContainerLowest,
+        borderRadius: AppSpacing.borderRadiusMd,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        borderColor: colorScheme.outlineVariant,
+        child: Center(
+          child: AppText(
+            'No hay citas para hoy',
+            style: AppTextStyle.bodyLarge,
+            color: colorScheme.onSurface.withOpacity(0.6),
+          ),
+        ),
+      );
+    }
+
+    return AppCard(
+      backgroundColor: colorScheme.surfaceContainerLowest,
+      borderRadius: AppSpacing.borderRadiusMd,
+      padding: const EdgeInsets.all(AppSpacing.md),
+      borderColor: colorScheme.outlineVariant,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: DataTable(
+                  border: TableBorder.all(color: colorScheme.outlineVariant),
+                  headingRowColor: MaterialStateProperty.all(colorScheme.primary),
+                  columns: [
+                    DataColumn(
+                      label: AppText('Hora',
+                          style: AppTextStyle.bodyMedium,
+                          color: colorScheme.onPrimary),
+                    ),
+                    DataColumn(
+                      label: AppText('Paciente',
+                          style: AppTextStyle.bodyMedium,
+                          color: colorScheme.onPrimary),
+                    ),
+                    DataColumn(
+                      label: AppText('Especialidad',
+                          style: AppTextStyle.bodyMedium,
+                          color: colorScheme.onPrimary),
+                    ),
+                    DataColumn(
+                      label: AppText('Estado',
+                          style: AppTextStyle.bodyMedium,
+                          color: colorScheme.onPrimary),
+                    ),
+                  ],
+                  rows: appointments.map((appointment) {
+                    final patient = patients.firstWhere(
+                      (p) => p.id == appointment.pacientId,
+                      orElse: () => PatientModel(
+                        id: '',
+                        name: 'N/A',
+                        lastName: '',
+                        email: '',
+                        phone: '',
+                        createdAt: DateTime.now(),
+                        updatedAt: DateTime.now(),
+                      ),
+                    );
+                    final timeStr =
+                        '${appointment.dateTime.hour.toString().padLeft(2, '0')}:${appointment.dateTime.minute.toString().padLeft(2, '0')}';
+                    final isEven = appointments.indexOf(appointment) % 2 == 0;
+
+                    return DataRow(
+                      color: MaterialStateProperty.all(
+                        isEven
+                            ? colorScheme.surfaceContainerLowest
+                            : colorScheme.surfaceContainerLow,
+                      ),
+                      cells: [
+                        DataCell(AppText(timeStr,
+                            style: AppTextStyle.bodySmall)),
+                        DataCell(AppText(
+                            '${patient.name} ${patient.lastName}',
+                            style: AppTextStyle.bodySmall)),
+                        DataCell(AppText(appointment.specialty,
+                            style: AppTextStyle.bodySmall)),
+                        DataCell(AppText(appointment.status,
+                            style: AppTextStyle.bodySmall)),
+                      ],
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

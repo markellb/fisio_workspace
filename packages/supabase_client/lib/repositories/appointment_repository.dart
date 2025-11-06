@@ -22,6 +22,15 @@ class AppointmentRepository {
     return response.map((json) => AppointmentModel.fromJson(json)).toList();
   }
 
+  Future<List<AppointmentModel>> getByTherapistIdWithPatient(String therapistId) async {
+    final response = await _client
+        .from(_table)
+        .select('*, patients(*)')
+        .eq('therapist_id', therapistId)
+        .order('date_time', ascending: true);
+    return response.map((json) => AppointmentModel.fromJson(json)).toList();
+  }
+
   Future<List<AppointmentModel>> getByPatientId(String patientId) async {
     final response = await _client.from(_table).select().eq('pacient_id', patientId);
     return response.map((json) => AppointmentModel.fromJson(json)).toList();
