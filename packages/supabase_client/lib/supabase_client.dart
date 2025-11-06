@@ -4,6 +4,9 @@
 // Services
 export 'services/supabase_service.dart';
 
+// Config
+export 'config/auth_config.dart';
+
 // Models
 export 'models/appointment_model.dart';
 export 'models/assigned_workout_model.dart';
@@ -21,6 +24,7 @@ export 'models/workout_exercise_model.dart';
 export 'models/workout_model.dart';
 
 // Providers
+export 'providers/auth_provider.dart';
 export 'providers/appointment_provider.dart';
 export 'providers/assigned_workout_provider.dart';
 export 'providers/exercise_provider.dart';
@@ -37,6 +41,7 @@ export 'providers/workout_exercise_provider.dart';
 export 'providers/workout_provider.dart';
 
 // Repositories
+export 'repositories/auth_repository.dart';
 export 'repositories/appointment_repository.dart';
 export 'repositories/assigned_workout_repository.dart';
 export 'repositories/exercise_repository.dart';

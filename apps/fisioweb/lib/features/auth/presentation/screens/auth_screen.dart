@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:fisioapp/screens/entry_point.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../controllers/auth_controller.dart';
+import 'package:supabase_client/supabase_client.dart';
 import '../widgets/login_form.dart';
 import '../widgets/signup_form.dart';
 

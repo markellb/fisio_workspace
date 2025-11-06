@@ -1,16 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../../data/repositories/auth_repository.dart';
+import '../repositories/auth_repository.dart';
+import '../config/auth_config.dart';
+import '../supabase_client.dart';
 
+/// Provider para configurar AuthConfig
+/// 
+/// Cada app debe sobrescribir este provider con su configuración
+/// 
+/// Ejemplo en la app:
+/// ```dart
+/// final authConfigProvider = Provider<AuthConfig>((ref) {
+///   return AuthConfig(
+///     oauthRedirectUrl: 'io.supabase.fisioapp://login-callback/',
+///     emailRedirectUrl: 'io.supabase.fisioapp://login-callback/',
+///   );
+/// });
+/// ```
+final authConfigProvider = Provider<AuthConfig>((ref) {
+  return AuthConfig.defaultConfig();
+});
+
+/// Provider del repositorio de autenticación
 final authRepositoryProvider = Provider<IAuthRepository>((ref) {
-  return AuthRepository(Supabase.instance.client);
+  final supabaseClient = ref.watch(supabaseClientProvider);
+  final config = ref.watch(authConfigProvider);
+  return AuthRepository(supabaseClient, config);
 });
 
-final authControllerProvider = StateNotifierProvider<AuthController, AsyncValue<User?>>((ref) {
-  final repository = ref.watch(authRepositoryProvider);
-  return AuthController(repository);
-});
-
+/// Controller para manejar el estado de autenticación
 class AuthController extends StateNotifier<AsyncValue<User?>> {
   final IAuthRepository _repository;
   
@@ -115,4 +133,11 @@ class AuthController extends StateNotifier<AsyncValue<User?>> {
       rethrow;
     }
   }
-} 
+}
+
+/// Provider del Controller de autenticación
+final authControllerProvider = StateNotifierProvider<AuthController, AsyncValue<User?>>((ref) {
+  final repository = ref.watch(authRepositoryProvider);
+  return AuthController(repository);
+});
+

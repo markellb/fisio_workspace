@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_client/supabase_client.dart';
-import '../../auth/presentation/controllers/auth_controller.dart';
 
 // Provider para obtener el therapist actual autenticado
 final currentTherapistProvider = FutureProvider<TherapistModel?>((ref) async {
