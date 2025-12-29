@@ -71,11 +71,14 @@ final weekAppointmentsProvider = Provider<List<AppointmentModel>>((ref) {
 });
 
 // Provider para obtener los patients únicos de los appointments del therapist
+// Retorna solo los pacientes que existen (puede haber appointments con pacientes que no existen)
 final therapistPatientsProvider = Provider<List<PatientModel>>((ref) {
   final appointments = ref.watch(therapistAppointmentsProvider);
   final patientNotifier = ref.watch(patientNotifierProvider);
   
-  if (appointments.isEmpty) return [];
+  if (appointments.isEmpty) {
+    return [];
+  }
   
   // Obtener IDs únicos de patients
   final patientIds = appointments
@@ -83,7 +86,61 @@ final therapistPatientsProvider = Provider<List<PatientModel>>((ref) {
       .toSet()
       .toList();
   
-  // Filtrar patients del notifier que están en los appointments
-  return patientNotifier.where((patient) => patientIds.contains(patient.id)).toList();
+  // Filtrar pacientes del notifier que están en los appointments
+  // Solo retornar los que existen (puede haber appointments con pacientes que no existen)
+  return patientNotifier
+      .where((patient) => patientIds.contains(patient.id))
+      .toList();
+});
+
+// Provider para obtener los appointment details del therapist actual
+// Combina appointments, patients y therapists en un solo modelo
+final therapistAppointmentDetailsProvider = Provider<List<AppointmentDetailModel>>((ref) {
+  final therapistAsync = ref.watch(currentTherapistProvider);
+  final allAppointmentDetails = ref.watch(appointmentDetailNotifierProvider);
+  
+  return therapistAsync.when(
+    data: (therapist) {
+      if (therapist == null) return [];
+      
+      return allAppointmentDetails
+          .where((detail) => detail.therapistId == therapist.id)
+          .toList();
+    },
+    loading: () => [],
+    error: (_, __) => [],
+  );
+});
+
+// Provider para obtener los appointment details de hoy del therapist
+final todayAppointmentDetailsProvider = Provider<List<AppointmentDetailModel>>((ref) {
+  final appointmentDetails = ref.watch(therapistAppointmentDetailsProvider);
+  
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final tomorrow = today.add(const Duration(days: 1));
+  
+  return appointmentDetails.where((detail) {
+    final appointmentDate = detail.dateTime;
+    return appointmentDate.isAfter(today.subtract(const Duration(seconds: 1))) &&
+           appointmentDate.isBefore(tomorrow);
+  }).toList()
+    ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+});
+
+// Provider para obtener los appointment details de esta semana del therapist
+final weekAppointmentDetailsProvider = Provider<List<AppointmentDetailModel>>((ref) {
+  final appointmentDetails = ref.watch(therapistAppointmentDetailsProvider);
+  
+  final now = DateTime.now();
+  final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
+  final endOfWeek = startOfWeek.add(const Duration(days: 7));
+  
+  return appointmentDetails.where((detail) {
+    final appointmentDate = detail.dateTime;
+    return appointmentDate.isAfter(startOfWeek.subtract(const Duration(seconds: 1))) &&
+           appointmentDate.isBefore(endOfWeek);
+  }).toList()
+    ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
 });
 

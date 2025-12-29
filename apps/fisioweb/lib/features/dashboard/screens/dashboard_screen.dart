@@ -27,14 +27,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     super.dispose();
   }
 
-  sf.CalendarDataSource _getCalendarDataSource(List<AppointmentModel> appointments) {
-    final List<sf.Appointment> sfAppointments = appointments.map((appointment) {
-      final endTime = appointment.dateTime.add(const Duration(hours: 1));
+  sf.CalendarDataSource _getCalendarDataSource(List<AppointmentDetailModel> appointmentDetails) {
+    final List<sf.Appointment> sfAppointments = appointmentDetails.map((detail) {
+      final endTime = detail.dateTime.add(const Duration(hours: 1));
+      final textToShow = '${detail.dateTime.hour.toString().padLeft(2, '0')}:${detail.dateTime.minute.toString().padLeft(2, '0')} - ${endTime.hour.toString().padLeft(2, '0')}:${endTime.minute.toString().padLeft(2, '0')}\n${detail.therapistFullName}\n${detail.patientFullName}\n${detail.specialty}';
       return sf.Appointment(
-        startTime: appointment.dateTime,
+        startTime: detail.dateTime,
         endTime: endTime,
-        subject: appointment.specialty,
-        color: _getStatusColor(appointment.status),
+        subject: textToShow,
+        color: _getStatusColor(detail.status),
       );
     }).toList();
 
@@ -59,8 +60,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final todayAppointments = ref.watch(todayAppointmentsProvider);
-    final weekAppointments = ref.watch(weekAppointmentsProvider);
+    final todayAppointmentDetails = ref.watch(todayAppointmentDetailsProvider);
+    final weekAppointmentDetails = ref.watch(weekAppointmentDetailsProvider);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -69,7 +70,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppText('Dashboard',
+              const AppText('Dashboard',
                   style: AppTextStyle.titleLarge,
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
@@ -85,12 +86,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('${todayAppointments.length}',
+                          AppText('${todayAppointmentDetails.length}',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
                           const SizedBox(height: AppSpacing.xs),
-                          AppText('Citas hoy',
+                          const AppText('Citas hoy',
                               style: AppTextStyle.bodyLarge,
                               fontWeight: AppFontWeight.bold,
                               textAlign: TextAlign.center),
@@ -107,34 +108,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       borderColor: colorScheme.outlineVariant,
                       child: Column(
                         children: [
-                          AppText('${weekAppointments.length}',
+                          AppText('${weekAppointmentDetails.length}',
                               style: AppTextStyle.titleMedium,
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
                           const SizedBox(height: AppSpacing.xs),
-                          AppText('Citas esta semana',
-                              style: AppTextStyle.bodyLarge,
-                              fontWeight: AppFontWeight.bold,
-                              textAlign: TextAlign.center),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: AppCard(
-                      backgroundColor: colorScheme.surfaceContainerLowest,
-                      borderRadius: AppSpacing.borderRadiusMd,
-                      padding: const EdgeInsets.all(AppSpacing.md),
-                      borderColor: colorScheme.outlineVariant,
-                      child: Column(
-                        children: [
-                          AppText('0 €',
-                              style: AppTextStyle.titleMedium,
-                              color: colorScheme.primary,
-                              fontWeight: AppFontWeight.bold),
-                          const SizedBox(height: AppSpacing.xs),
-                          AppText('Ingresados este mes',
+                          const AppText('Citas esta semana',
                               style: AppTextStyle.bodyLarge,
                               fontWeight: AppFontWeight.bold,
                               textAlign: TextAlign.center),
@@ -156,7 +135,29 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               color: colorScheme.primary,
                               fontWeight: AppFontWeight.bold),
                           const SizedBox(height: AppSpacing.xs),
-                          AppText('Pendientes',
+                          const AppText('Ingresados este mes',
+                              style: AppTextStyle.bodyLarge,
+                              fontWeight: AppFontWeight.bold,
+                              textAlign: TextAlign.center),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: AppCard(
+                      backgroundColor: colorScheme.surfaceContainerLowest,
+                      borderRadius: AppSpacing.borderRadiusMd,
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      borderColor: colorScheme.outlineVariant,
+                      child: Column(
+                        children: [
+                          AppText('0 €',
+                              style: AppTextStyle.titleMedium,
+                              color: colorScheme.primary,
+                              fontWeight: AppFontWeight.bold),
+                          const SizedBox(height: AppSpacing.xs),
+                          const AppText('Pendientes',
                               style: AppTextStyle.bodyLarge,
                               fontWeight: AppFontWeight.bold,
                               textAlign: TextAlign.center),
@@ -172,15 +173,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   fontWeight: AppFontWeight.bold),
               const SizedBox(height: AppSpacing.lg),
               // Tabla de citas de hoy
-              Builder(
-                builder: (context) {
-                  final patients = ref.watch(therapistPatientsProvider);
-                  return _buildAppointmentsTable(
-                    context,
-                    todayAppointments,
-                    patients,
-                  );
-                },
+              _buildAppointmentsTable(
+                context,
+                todayAppointmentDetails,
               ),
               const SizedBox(height: AppSpacing.lg),
               const AppText('Vista semanal',
@@ -190,8 +185,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               // Calendario semanal
               Builder(
                 builder: (context) {
-                  final appointments = ref.watch(therapistAppointmentsProvider);
-                  // Usar todos los appointments para mostrar la semana completa
+                  final appointmentDetails = ref.watch(therapistAppointmentDetailsProvider);
                   return AppCard(
                     backgroundColor: colorScheme.surfaceContainerLowest,
                     borderRadius: AppSpacing.borderRadiusMd,
@@ -207,7 +201,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             child: sf.SfCalendar(
                               controller: _calendarController,
                               view: sf.CalendarView.week,
-                              dataSource: _getCalendarDataSource(appointments),
+                              dataSource: _getCalendarDataSource(appointmentDetails),
                               firstDayOfWeek: 1,
                               cellBorderColor: colorScheme.outlineVariant,
                               todayHighlightColor: colorScheme.primary,
@@ -219,11 +213,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               allowDragAndDrop: false,
                               allowViewNavigation: true,
                               allowAppointmentResize: false,
-                              timeSlotViewSettings: sf.TimeSlotViewSettings(
+                              timeSlotViewSettings: const sf.TimeSlotViewSettings(
                                 timeIntervalHeight: 60,
                                 timeFormat: 'HH:mm',
                                 dayFormat: 'EEE',
-                                timeInterval: const Duration(minutes: 30),
+                                timeInterval: Duration(minutes: 30),
                                 startHour: 8,
                                 endHour: 20,
                               ),
@@ -245,12 +239,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   Widget _buildAppointmentsTable(
     BuildContext context,
-    List<AppointmentModel> appointments,
-    List<PatientModel> patients,
+    List<AppointmentDetailModel> appointmentDetails,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    if (appointments.isEmpty) {
+    if (appointmentDetails.isEmpty) {
       return AppCard(
         backgroundColor: colorScheme.surfaceContainerLowest,
         borderRadius: AppSpacing.borderRadiusMd,
@@ -304,22 +297,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                           color: colorScheme.onPrimary),
                     ),
                   ],
-                  rows: appointments.map((appointment) {
-                    final patient = patients.firstWhere(
-                      (p) => p.id == appointment.pacientId,
-                      orElse: () => PatientModel(
-                        id: '',
-                        name: 'N/A',
-                        lastName: '',
-                        email: '',
-                        phone: '',
-                        createdAt: DateTime.now(),
-                        updatedAt: DateTime.now(),
-                      ),
-                    );
+                  rows: appointmentDetails.map((detail) {
                     final timeStr =
-                        '${appointment.dateTime.hour.toString().padLeft(2, '0')}:${appointment.dateTime.minute.toString().padLeft(2, '0')}';
-                    final isEven = appointments.indexOf(appointment) % 2 == 0;
+                        '${detail.dateTime.hour.toString().padLeft(2, '0')}:${detail.dateTime.minute.toString().padLeft(2, '0')}';
+                    final isEven = appointmentDetails.indexOf(detail) % 2 == 0;
 
                     return DataRow(
                       color: MaterialStateProperty.all(
@@ -331,11 +312,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         DataCell(AppText(timeStr,
                             style: AppTextStyle.bodySmall)),
                         DataCell(AppText(
-                            '${patient.name} ${patient.lastName}',
+                            detail.patientFullName,
                             style: AppTextStyle.bodySmall)),
-                        DataCell(AppText(appointment.specialty,
+                        DataCell(AppText(detail.specialty,
                             style: AppTextStyle.bodySmall)),
-                        DataCell(AppText(appointment.status,
+                        DataCell(AppText(detail.status,
                             style: AppTextStyle.bodySmall)),
                       ],
                     );

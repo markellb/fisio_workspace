@@ -13,13 +13,23 @@ class PatientRepository {
   }
 
   Future<PatientModel?> getById(String id) async {
-    final response = await _client.from(_table).select().eq('id', id).single();
-    return response != null ? PatientModel.fromJson(response) : null;
+    try {
+      final response = await _client.from(_table).select().eq('id', id).maybeSingle();
+      return response != null ? PatientModel.fromJson(response) : null;
+    } catch (e) {
+      // Si no se encuentra el paciente, retornar null sin lanzar excepción
+      return null;
+    }
   }
 
   Future<PatientModel?> getByAuthId(String authId) async {
-    final response = await _client.from(_table).select().eq('auth_id', authId).single();
-    return response != null ? PatientModel.fromJson(response) : null;
+    try {
+      final response = await _client.from(_table).select().eq('auth_id', authId).maybeSingle();
+      return response != null ? PatientModel.fromJson(response) : null;
+    } catch (e) {
+      // Si no se encuentra el paciente, retornar null sin lanzar excepción
+      return null;
+    }
   }
 
   Future<PatientModel> create(PatientModel patient) async {

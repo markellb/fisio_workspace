@@ -9,6 +9,7 @@ export 'config/auth_config.dart';
 
 // Models
 export 'models/appointment_model.dart';
+export 'models/appointment_detail_model.dart';
 export 'models/assigned_workout_model.dart';
 export 'models/exercise_model.dart';
 export 'models/patient_model.dart';
@@ -26,6 +27,7 @@ export 'models/workout_model.dart';
 // Providers
 export 'providers/auth_provider.dart';
 export 'providers/appointment_provider.dart';
+export 'providers/appointment_detail_provider.dart';
 export 'providers/assigned_workout_provider.dart';
 export 'providers/exercise_provider.dart';
 export 'providers/patient_provider.dart';
